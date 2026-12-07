@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI & Students | Research Study</title><link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="#home"><span class="logo">AI</span> Student Research</a><nav><a href="#home">Home</a><a href="#survey">Survey</a><a href="#statistics">Statistics</a><a href="#about">About</a></nav></header>
+<main>
+<section id="home" class="hero">
+<div class="hero-copy"><p class="eyebrow">EMPIRICAL RESEARCH · KAZAKHSTAN</p><h1>How is AI changing the way students learn?</h1><p class="lead">An anonymous academic study exploring how university students use artificial intelligence, what they gain from it, and what concerns they have.</p><div class="actions"><a class="btn primary" href="#survey">Take the survey <span>→</span></a><a class="btn secondary" href="#statistics">View live results</a></div><p class="small">Estimated completion time: 3–5 minutes · Anonymous participation</p></div>
+<div class="hero-card"><div class="orb">✦</div><p class="eyebrow">RESEARCH TARGET</p><strong>121+</strong><span>valid student responses</span><div class="progress"><i></i></div><small>Target for the highest course-project tier</small></div>
+</section>
+<section id="about" class="section"><div class="section-head"><p class="eyebrow">ABOUT THE STUDY</p><h2>Understanding AI in higher education</h2><p>This study examines students’ experiences with AI tools in their academic life. Your answers help identify usage patterns, perceived benefits, and potential risks.</p></div><div class="cards"><article class="info"><span>01</span><h3>AI adoption</h3><p>Which tools students use and how often they use them.</p></article><article class="info"><span>02</span><h3>Learning impact</h3><p>How students evaluate AI’s influence on productivity and learning.</p></article><article class="info"><span>03</span><h3>Challenges</h3><p>What students worry about when using AI for academic work.</p></article></div></section>
+<section id="survey" class="section survey-section"><div class="section-head"><p class="eyebrow">PARTICIPANT QUESTIONNAIRE</p><h2>Share your experience</h2><p>All questions are required. Do not enter your name, email, student ID, or other identifying information.</p></div>
+<form id="surveyForm" class="survey-form">
+<div class="form-grid">
+<label>Age group<select name="age_group" required><option value="">Choose one</option><option>Under 18</option><option>18–20</option><option>21–23</option><option>24–26</option><option>27 or older</option></select></label>
+<label>University<input name="university" maxlength="120" placeholder="e.g. Narxoz University" required></label>
+<label>Study year<select name="study_year" required><option value="">Choose one</option><option>1st year</option><option>2nd year</option><option>3rd year</option><option>4th year</option><option>Master's</option><option>Other</option></select></label>
+<label>How often do you use AI?<select name="usage_frequency" required><option value="">Choose one</option><option>Daily</option><option>Several times a week</option><option>Once a week</option><option>A few times a month</option><option>Rarely</option><option>Never</option></select></label>
+</div>
+<fieldset><legend>Which AI tools do you use? <small>Select all that apply</small></legend><div class="checks">
+<label><input type="checkbox" name="ai_tools" value="ChatGPT"> ChatGPT</label><label><input type="checkbox" name="ai_tools" value="Google Gemini"> Google Gemini</label><label><input type="checkbox" name="ai_tools" value="Microsoft Copilot"> Microsoft Copilot</label><label><input type="checkbox" name="ai_tools" value="Claude"> Claude</label><label><input type="checkbox" name="ai_tools" value="Perplexity"> Perplexity</label><label><input type="checkbox" name="ai_tools" value="Other"> Other</label><label><input type="checkbox" name="ai_tools" value="I do not use AI"> I do not use AI</label>
+</div></fieldset>
+<fieldset><legend>What do you use AI for? <small>Select all that apply</small></legend><div class="checks">
+<label><input type="checkbox" name="purposes" value="Understanding topics"> Understanding topics</label><label><input type="checkbox" name="purposes" value="Writing and editing"> Writing and editing</label><label><input type="checkbox" name="purposes" value="Research and summarizing"> Research and summarizing</label><label><input type="checkbox" name="purposes" value="Programming"> Programming</label><label><input type="checkbox" name="purposes" value="Translation"> Translation</label><label><input type="checkbox" name="purposes" value="Preparing presentations"> Preparing presentations</label><label><input type="checkbox" name="purposes" value="Solving practice problems"> Solving practice problems</label><label><input type="checkbox" name="purposes" value="Other"> Other</label>
+</div></fieldset>
+<div class="form-grid"><label>Does AI help you save study time?<select name="time_saved" required><option value="">Choose one</option><option>A lot</option><option>Somewhat</option><option>A little</option><option>Not at all</option><option>I do not use AI</option></select></label>
+<label>Main concern about AI<select name="concerns" required><option value="">Choose one</option><option>Incorrect information</option><option>Overdependence on AI</option><option>Academic integrity / plagiarism</option><option>Privacy and data security</option><option>Bias</option><option>No major concerns</option></select></label></div>
+<label class="range-label">To what extent does AI improve your academic productivity? <strong id="ratingValue">3 / 5</strong><input type="range" name="productivity_impact" min="1" max="5" value="3" id="rating"></label>
+<label class="consent"><input type="checkbox" id="consent" required> I am participating voluntarily. I understand that my anonymous answers will be used for academic research and presented in aggregated form.</label>
+<button class="btn primary submit" type="submit">Submit my response →</button><p id="formMessage" role="status" class="message"></p>
+</form></section>
+<section id="statistics" class="section"><div class="section-head"><p class="eyebrow">LIVE RESEARCH DASHBOARD</p><h2>What students are telling us</h2><p>Charts update automatically as valid responses are submitted. Results are descriptive and do not establish causation.</p></div>
+<div class="stats-row"><div class="stat"><span>Valid responses</span><strong id="total">0</strong><small>Target: 121+</small></div><div class="stat"><span>Average productivity rating</span><strong id="average">—</strong><small>Scale: 1 to 5</small></div></div>
+<div class="chart-grid"><article class="chart-card"><h3>AI tools used</h3><canvas id="toolsChart"></canvas></article><article class="chart-card"><h3>Frequency of use</h3><canvas id="frequencyChart"></canvas></article><article class="chart-card"><h3>Perceived time saved</h3><canvas id="timeChart"></canvas></article><article class="chart-card"><h3>Main concerns</h3><canvas id="concernsChart"></canvas></article></div>
+<div class="export"><div><h3>Research dataset</h3><p>Download validated, anonymized records for verification and analysis in Excel or statistical software.</p></div><a class="btn secondary" href="/api/export.csv">Download CSV ↓</a></div>
+</section>
+</main><footer><span>AI & Students Research Project</span><span>Academic study · Kazakhstan</span></footer>
+<script src="app.js"></script>
+</body></html>
